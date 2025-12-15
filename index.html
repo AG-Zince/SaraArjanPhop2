@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การจัดการทุเรียนดอกย้อนเป็นใบอ่อน (Floral Reversion)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .durian-gradient {
+            background: linear-gradient(135deg, #1e4620 0%, #4a8b3c 100%);
+        }
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a8b3c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        /* Custom Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 4s ease-in-out 2s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 leaf-pattern pt-20">
+
+    <!-- Navbar Updated -->
+    <nav class="bg-white/95 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-gray-100 transition-all duration-300" data-aos="fade-down" data-aos-duration="800">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <!-- Logo Image (Larger, No Background) -->
+                <div class="w-16 h-16 flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                    <img src="https://i.postimg.cc/FR0vwZg8/logo-thippruk-stork-white-01.png" alt="Thippruk Logo" class="w-full h-full object-contain filter drop-shadow-sm bg-white rounded-lg p-1">
+                </div>
+                <!-- Updated Brand Name (Reduced to ~70%) -->
+                <span class="font-bold text-green-800 text-lg md:text-xl tracking-tight leading-tight">
+                    สวนทุเรียนคุณภาพ <br class="md:hidden"> "สูตรปุ๋ย อ.ภพ"
+                </span>
+            </div>
+            <!-- Mobile Menu Button (Hidden logic for simplicity, assuming desktop view primarily or simple stack) -->
+             <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#research" class="text-stone-600 hover:text-green-600 transition-colors">งานวิจัย</a>
+                <a href="#solutions" class="text-stone-600 hover:text-green-600 transition-colors">วิธีแก้ไข</a>
+                <a href="#contact-section" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">ติดต่อเรา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative py-20 lg:py-32 overflow-hidden">
+        <!-- Background Image Replaces Gradient -->
+        <div class="absolute inset-0 -z-10 h-full">
+            <img src="https://i.postimg.cc/5yW3byZf/Gemini-Generated-Image-hx5al6hx5al6hx5a.png" class="w-full h-full object-cover object-center transform scale-105" alt="Durian Background" data-aos="zoom-out" data-aos-duration="2000">
+            <div class="absolute inset-0 bg-black/60"></div> <!-- Dark overlay for text readability -->
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 text-center text-white relative z-10">
+            
+            <h1 class="font-bold mb-6 flex flex-col items-center gap-2" style="font-family: 'Prompt', sans-serif;" data-aos="zoom-in" data-aos-duration="1000">
+                <!-- Line 1: Increased spacing below (mb-4) and Shadow -->
+                <span class="text-3xl md:text-5xl text-white mb-4 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+                    เจาะลึกปรากฏการณ์
+                </span>
+                
+                <!-- Line 2: Red color, White Stroke, Larger size, Shadow -->
+                <span class="text-4xl md:text-7xl text-red-600 mb-2 drop-shadow-[0_4px_4px_rgba(0,0,0,1)] tracking-wide transform hover:scale-105 transition-transform duration-500 cursor-default" 
+                      style="-webkit-text-stroke: 10px white; paint-order: stroke fill;">
+                    "ตาดอกย้อนกลับเป็นใบ"
+                </span>
+
+                <!-- Line 3: Shadow -->
+                <span class="text-2xl md:text-4xl text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+                    (Floral Reversion)
+                </span>
+            </h1>
+            
+            <p class="text-lg text-green-100 max-w-3xl mx-auto mb-8 font-light drop-shadow-md" data-aos="fade-up" data-aos-delay="300">
+                ไม่ใช่แค่เรื่องของโรคหรือแมลง แต่คือ <strong>"การตัดสินใจของต้นทุเรียน"</strong> เพื่อความอยู่รอด <br>
+                เรียนรู้กลไกทางสรีรวิทยาและวิธีรับมืออย่างแม่นยำด้วยหลักวิชาการ
+            </p>
+
+            <!-- Link Moved FROM Here -->
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="700">
+                <a href="#solutions" class="px-8 py-4 bg-yellow-400 hover:bg-yellow-300 text-green-900 rounded-lg font-bold shadow-lg transition transform hover:scale-105 hover:shadow-xl relative overflow-hidden group">
+                    <span class="relative z-10">ดูมาตรการจัดการ (Action Plan)</span>
+                    <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                </a>
+                <a href="#research" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 rounded-lg font-medium backdrop-blur-sm transition hover:scale-105">
+                    อ่านกลไกวิทยาศาสตร์
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Research Deep Dive Section -->
+    <section id="research" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-green-600 font-bold uppercase text-sm tracking-wider">Science Behind</span>
+                <h2 class="text-3xl font-bold text-stone-800 mt-2">ทำไมดอกถึงกลายเป็นใบ?</h2>
+                <p class="text-stone-500 mt-4 max-w-2xl mx-auto">
+                    ตามทฤษฎี <em>The Durian Theory (Corner, 1949)</em> โครงสร้างพื้นฐานของทุเรียนคือ "ใบ" <br>
+                    เมื่อสภาพแวดล้อมเปลี่ยน ต้นทุเรียนจะ "เปลี่ยนใจ" (Decision Making) ย้อนกลับสู่สัญชาตญาณเดิมเพื่อความอยู่รอด
+                </p>
+                
+                <!-- Link Moved TO Here -->
+                <div class="mt-8">
+                    <a href="https://docs.google.com/document/d/1JIxbBcO0O8vkY5eTAlJDao6M5QqAeWl_yKyCd2FAXW0/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 py-2 px-6 rounded-full bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-200 text-sm font-semibold transition-all cursor-pointer shadow-md hover:shadow-lg hover:scale-105 group">
+                        <i class="fa-solid fa-book-open group-hover:rotate-12 transition-transform"></i> อ่านงานวิจัยฉบับเต็ม
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-stone-100 card-hover" data-aos="fade-right" data-aos-duration="1000">
+                    <!-- Diagram of Reversion -->
+                    <div class="bg-stone-50 p-6 aspect-video flex items-center justify-center relative">
+                        <svg class="w-full h-full" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Branch -->
+                            <path d="M50 150 H 450" stroke="#78716c" stroke-width="12" stroke-linecap="round"/>
+                            <!-- Flower Bud (Normal) - Removed animation -->
+                            <g transform="translate(150, 150)">
+                                <circle cx="0" cy="-30" r="20" fill="#fcd34d" />
+                                <path d="M0 0 L0 -30" stroke="#78716c" stroke-width="4"/>
+                                <text x="0" y="40" text-anchor="middle" class="text-xs fill-stone-500">ตาดอกปกติ</text>
+                            </g>
+                            <!-- Reversion Process Arrows -->
+                            <path d="M200 120 L300 120" stroke="#ef4444" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                            <!-- Removed animate-pulse -->
+                            <text x="250" y="100" text-anchor="middle" class="text-xs fill-red-500 font-bold">ฝนตก / N สูง / ขาด Boron</text>
+                            <!-- Reverted Bud (Leafy) - Removed animation -->
+                            <g transform="translate(350, 150)">
+                                <path d="M0 0 L0 -40" stroke="#78716c" stroke-width="4"/>
+                                <!-- Leaves emerging -->
+                                <path d="M0 -40 Q-20 -80 0 -100 Q20 -80 0 -40" fill="#4ade80" stroke="#16a34a" stroke-width="2"/>
+                                <path d="M0 -40 Q-30 -60 -40 -40" fill="#4ade80" stroke="#16a34a" stroke-width="2"/>
+                                <path d="M0 -40 Q30 -60 40 -40" fill="#4ade80" stroke="#16a34a" stroke-width="2"/>
+                                <text x="0" y="40" text-anchor="middle" class="text-xs fill-stone-500">ระยะหางปลา (Reversion)</text>
+                            </g>
+                            <defs>
+                                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+                                </marker>
+                            </defs>
+                        </svg>
+                        <div class="absolute top-4 left-4 bg-white/80 px-3 py-1 rounded text-xs font-bold shadow">
+                            กลไก Floral Reversion
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="flex gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-600 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-cloud-bolt animate-float"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800 group-hover:text-red-600 transition-colors">จุดพลิกผัน (The Reversion Trigger)</h3>
+                            <p class="text-stone-600 text-sm">
+                                เมื่อได้รับน้ำมากเกินในช่วง "ไข่ปลา-ตาปู" แรงดันในเซลล์ (Turgor Pressure) จะเพิ่มขึ้น ต้นไม้จะเข้าใจว่า "สภาวะวิกฤตผ่านพ้นแล้ว" จึงหยุดสร้างดอกและเปลี่ยนไปสร้างใบแทน
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-flask animate-float-delayed"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800 group-hover:text-yellow-600 transition-colors">สงครามฮอร์โมน (Hormonal War)</h3>
+                            <p class="text-stone-600 text-sm">
+                                การต่อสู้ระหว่าง <strong>Gibberellin (GA)</strong> ที่สร้างจากรากเมื่อได้รับน้ำ (ตัวยับยั้งดอก) กับ <strong>Cytokinin</strong> (ตัวส่งเสริมดอก) หาก GA ชนะ ตาดอกจะยืดเป็นใบ
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-atom animate-spin-slow" style="animation-duration: 10s;"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800 group-hover:text-blue-600 transition-colors">วิกฤตโบรอน (The Boron Crisis)</h3>
+                            <p class="text-stone-600 text-sm">
+                                โบรอนทำหน้าที่เหมือน "ปูนซีเมนต์" เชื่อมผนังเซลล์และขนส่งน้ำตาล หากขาดโบรอน ท่อลำเลียงอาหารจะล้มเหลว ตาดอกขาดพลังงานจนฝ่อหรือเปลี่ยนเป็นใบ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Causes & Diagnosis Grid -->
+    <section class="py-16 bg-stone-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-center mb-10 text-stone-800" data-aos="fade-up">ปัจจัยเสี่ยงและอาการที่ต้องระวัง</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-500 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-water text-blue-500 animate-float"></i> กับดักน้ำและไนโตรเจน
+                    </h3>
+                    <ul class="text-sm text-stone-600 list-disc list-inside space-y-1">
+                        <li>ฝนหลงฤดู หรือให้น้ำผิดจังหวะ (Over-irrigation)</li>
+                        <li>ไนโตรเจนตกค้างในดินละลายออกมาทันที</li>
+                        <li>สัดส่วน C/N Ratio ลดลง (ใบชนะดอก)</li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-yellow-500 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-yellow-500 animate-pulse"></i> การสังเกตอาการ
+                    </h3>
+                    <ul class="text-sm text-stone-600 list-disc list-inside space-y-1">
+                        <li>ตาดอกระยะไข่ปลา "ปลายแหลม" ผิดปกติ</li>
+                        <li>ส่วนหัวไม่กลมมน แต่คลี่ออกเป็นแผ่นใบ</li>
+                        <li>ก้านดอกยืดตัวยาวคล้ายกิ่งแขนง (Phyllody)</li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-red-500 card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-dna text-red-500 animate-spin-slow" style="animation-duration: 5s;"></i> ความเครียด Oxidative
+                    </h3>
+                    <ul class="text-sm text-stone-600 list-disc list-inside space-y-1">
+                        <li>อุณหภูมิแกว่ง (ร้อนจัดสลับเย็น)</li>
+                        <li>ขาดธาตุรอง (Zn, Mg) ทำให้พืชอ่อนแอ</li>
+                        <li>ขาดโบรอน ทำให้โครงสร้างดอกไม่แข็งแรง</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section (Action Plan) -->
+    <section id="solutions" class="py-20 bg-stone-900 text-white relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-green-600 rounded-full filter blur-[100px] opacity-20 transform translate-x-1/2 -translate-y-1/2 animate-float"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12" data-aos="fade-down">
+                <span class="text-green-400 font-bold tracking-wider uppercase text-sm">Integrated Management Protocol</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">มาตรการจัดการเชิงบูรณาการ</h2>
+                <p class="text-stone-400 mt-2">เปลี่ยนจาก "ตั้งรับ" เป็น "ควบคุม" ด้วยหลักวิชาการ</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Protocol 1: Water -->
+                <div class="bg-stone-800/60 backdrop-blur-sm p-8 rounded-2xl border border-stone-700 flex flex-col md:flex-row gap-8 hover:bg-stone-800/80 transition-colors duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex-shrink-0 md:w-1/4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-stone-600 pb-6 md:pb-0 md:pr-6">
+                        <div class="w-16 h-16 bg-blue-600/20 text-blue-400 rounded-full flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-droplet-slash"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">จัดการน้ำ</h3>
+                        <span class="text-xs text-stone-400 bg-stone-700 px-2 py-1 rounded mt-2">เลี้ยงความเครียด (Optimal Stress)</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-bold text-white mb-2">เทคนิค "โชยน้ำ" (Pulse Irrigation)</h4>
+                        <p class="text-stone-300 mb-4 leading-relaxed">
+                            เป้าหมายคือรักษาตุ้มตาไม่ให้ฝ่อ แต่ไม่กระตุ้นยอด
+                        </p>
+                        <ul class="space-y-3 text-sm text-stone-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span><strong>ระยะไข่ปลา:</strong> ให้ปริมาณน้อย (20-30% ของปกติ) แต่ถี่ขึ้น (เช่น 20 นาที เว้น 2-3 วัน)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span><strong>เมื่อฝนตก:</strong> งดน้ำเด็ดขาด และรีบระบายน้ำ/เปิดโคนให้แห้ง เพื่อสร้างสัญญาณความเครียดเทียม</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Protocol 2: Nutrition -->
+                <div class="bg-stone-800/60 backdrop-blur-sm p-8 rounded-2xl border border-stone-700 flex flex-col md:flex-row gap-8 hover:bg-stone-800/80 transition-colors duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex-shrink-0 md:w-1/4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-stone-600 pb-6 md:pb-0 md:pr-6">
+                        <div class="w-16 h-16 bg-yellow-600/20 text-yellow-400 rounded-full flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-vial"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">โภชนาการ</h3>
+                        <span class="text-xs text-stone-400 bg-stone-700 px-2 py-1 rounded mt-2">ล็อกดอกด้วยธาตุอาหาร</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-bold text-white mb-2">ยุทธการโบรอน & กดใบ (Nutrient Intervention)</h4>
+                        <p class="text-stone-300 mb-4">
+                            ใช้โบรอนเป็น "ซีเมนต์" สร้างโครงสร้างดอก และจัดการ C/N Ratio ไม่ให้ใบแย่งอาหาร
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-stone-900/50 p-4 rounded-lg hover:bg-stone-900/80 transition-colors">
+                                <strong class="text-yellow-400 block mb-1">ทางใบ (Foliar)</strong>
+                                <ul class="text-xs text-stone-300 space-y-2">
+                                    <li>• <strong>Ca-B (แคลเซียม-โบรอน):</strong> พ่น 150-200 ppm ทุก 7-10 วัน (สำคัญมาก!)</li>
+                                    <li>• <strong>กดใบ:</strong> ใช้ 0-52-34 (500g) หรือ 13-0-46 เพื่อเพิ่ม P, K กด N</li>
+                                    <li>• <strong>เสริมฮอร์โมน:</strong> สาหร่ายทะเล (Cytokinin) ที่ใต้ท้องกิ่ง</li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-900/50 p-4 rounded-lg hover:bg-stone-900/80 transition-colors">
+                                <strong class="text-yellow-400 block mb-1">ทางดิน (Soil)</strong>
+                                <ul class="text-xs text-stone-300 space-y-2">
+                                    <li>• <strong>งด N เด็ดขาด:</strong> ห้ามใช้ 46-0-0 หรือสูตรเสมอหนักๆ</li>
+                                    <li>• <strong>ใช้ตัวท้าย:</strong> 8-24-24 ปริมาณน้อยเพื่อประคองธาตุอาหาร</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Protocol 3: Rescue -->
+                <div class="bg-stone-800/60 backdrop-blur-sm p-8 rounded-2xl border border-stone-700 flex flex-col md:flex-row gap-8 hover:bg-stone-800/80 transition-colors duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex-shrink-0 md:w-1/4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-stone-600 pb-6 md:pb-0 md:pr-6">
+                        <div class="w-16 h-16 bg-red-600/20 text-red-400 rounded-full flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-kit-medical"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">กู้ชีพวิกฤต</h3>
+                        <span class="text-xs text-stone-400 bg-stone-700 px-2 py-1 rounded mt-2">Rescue Protocols</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-bold text-white mb-2">ประเมินหน้างาน: "สู้" หรือ "ถอย"</h4>
+                        <div class="space-y-4 mt-4">
+                            <div class="flex gap-3 items-center group/item">
+                                <span class="bg-red-500/20 text-red-300 text-xs font-bold px-2 py-1 rounded h-fit whitespace-nowrap group-hover/item:bg-red-500/40 transition-colors">ใบอ่อน < 20%</span>
+                                <p class="text-sm text-stone-300"><strong>ยับยั้งทันที:</strong> พ่น Mepiquat Chloride หรือ Paclobutrazol (เจือจาง) เฉพาะจุด + 0-52-34 เข้มข้นเพื่อทำให้ใบร่วง</p>
+                            </div>
+                            <div class="flex gap-3 items-center group/item">
+                                <span class="bg-orange-500/20 text-orange-300 text-xs font-bold px-2 py-1 rounded h-fit whitespace-nowrap group-hover/item:bg-orange-500/40 transition-colors">ใบอ่อน > 50%</span>
+                                <p class="text-sm text-stone-300"><strong>เร่งใบแก่ (Fast Aging):</strong> อย่าฝืนกด! ให้พ่นปุ๋ยสะสมอาหาร + ธาตุรอง (Mg, Zn) เพื่อเร่งใบให้แก่เร็วที่สุด ลดระยะเวลาการเป็นตัวถ่วง (Parasitic Sink)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist Tool -->
+    <section id="checklist" class="py-20 bg-green-50">
+        <div class="max-w-3xl mx-auto px-4" data-aos="zoom-in-up" data-aos-duration="800">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-green-100">
+                <div class="bg-green-700 p-6 text-white flex justify-between items-center">
+                    <div>
+                        <h3 class="text-xl font-bold">เช็คลิสต์: เสี่ยงดอกย้อนไหม?</h3>
+                        <p class="text-green-100 text-sm">ประเมินความเสี่ยงเบื้องต้น</p>
+                    </div>
+                    <i class="fa-solid fa-clipboard-check text-3xl opacity-80 animate-pulse"></i>
+                </div>
+                <div class="p-8 space-y-6">
+                    <div class="space-y-4">
+                        <label class="flex items-center space-x-3 p-3 hover:bg-stone-50 rounded-lg cursor-pointer transition transform hover:translate-x-2">
+                            <input type="checkbox" id="check1" class="w-5 h-5 text-green-600 rounded focus:ring-green-500">
+                            <span class="text-stone-700">ฝนตกติดต่อกัน หรือดินมีความชื้นสูงในช่วงไข่ปลา</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 hover:bg-stone-50 rounded-lg cursor-pointer transition transform hover:translate-x-2">
+                            <input type="checkbox" id="check2" class="w-5 h-5 text-green-600 rounded focus:ring-green-500">
+                            <span class="text-stone-700">เพิ่งใส่ปุ๋ยที่มีไนโตรเจนสูงไปไม่นาน (ดินมี N ตกค้าง)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 hover:bg-stone-50 rounded-lg cursor-pointer transition transform hover:translate-x-2">
+                            <input type="checkbox" id="check3" class="w-5 h-5 text-green-600 rounded focus:ring-green-500">
+                            <span class="text-stone-700">ไม่ได้พ่นแคลเซียม-โบรอน อย่างต่อเนื่อง</span>
+                        </label>
+                    </div>
+
+                    <div id="resultBox" class="hidden bg-stone-100 p-4 rounded-lg border border-stone-200 animate-fade-in">
+                        <p class="font-bold text-lg mb-2" id="resultTitle">ผลการประเมิน</p>
+                        <p class="text-stone-600" id="resultText">กรุณาเลือกข้อเท็จจริงด้านบน</p>
+                    </div>
+
+                    <button onclick="assessRisk()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow-lg shadow-green-600/30 transition transform hover:scale-[1.02] active:scale-95">
+                        ประเมินความเสี่ยง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section id="contact-section" class="py-10 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4" data-aos="fade-up" data-aos-offset="10">
+            <!-- 1. Image Banner -->
+            <img
+                src="contact2.webp"
+                alt="Contact Channels AG-ZIENCE"
+                class="w-full h-auto rounded-xl shadow-sm object-contain mx-auto mb-6 hover:shadow-lg transition-shadow duration-300"
+                onerror="this.style.display='none'; document.getElementById('contact-fallback').classList.remove('hidden');"
+            >
+
+            <!-- 2. Responsive Fallback -->
+            <div id="contact-fallback" class="hidden">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8 p-6 bg-gray-50 rounded-2xl border border-gray-200 card-hover">
+                    <!-- ... content ... -->
+                    <!-- Same as previous version but inherited styles handle layout -->
+                     <!-- Left: Logos -->
+                    <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                        <div class="w-48 h-auto flex-shrink-0 hover:scale-105 transition-transform">
+                            <img src="https://i.postimg.cc/Jh8b2SdJ/logo-ag-zience-02.png" alt="AG-ZIENCE Logo" class="w-full h-full object-contain">
+                        </div>
+                        <div class="w-20 h-20 bg-white rounded-lg p-2 shadow-sm border border-gray-100 flex-shrink-0 hover:rotate-6 transition-transform">
+                            <img src="https://i.postimg.cc/FR0vwZg8/logo-thippruk-stork-white-01.png" alt="Thippruk" class="w-full h-full object-contain">
+                        </div>
+                    </div>
+
+                    <!-- Middle: Social Links -->
+                    <div class="flex flex-col gap-3 w-full max-w-lg">
+                        <a href="https://www.facebook.com/groups/159157714503728/" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-blue-50 transition-colors border border-gray-100 group transform hover:-translate-x-1">
+                            <i class="fa-brands fa-facebook text-blue-600 text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium text-gray-700 group-hover:text-blue-700">ใส่ปุ๋ยให้ถูกพืชก็งาม by อ.ภพ</span>
+                        </a>
+                        <a href="https://line.me/ti/g2/I7FoCIyNFx5P3g3duDjoq9AYF4OYvE6ZERNBfQ?utm_source=invitation&utm_medium=QR_code&utm_campaign=default" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-green-50 transition-colors border border-gray-100 group transform hover:-translate-x-1">
+                            <i class="fa-brands fa-line text-green-500 text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <div class="flex flex-col">
+                                <span class="font-medium text-gray-700 group-hover:text-green-700">ปุ๋ยอ.ภพ #ทุเรียนคุณภาพ</span>
+                                <span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full w-fit">OpenChat</span>
+                            </div>
+                        </a>
+                        <a href="https://vt.tiktok.com/ZSAUQpRvp/" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-gray-50 transition-colors border border-gray-100 group transform hover:-translate-x-1">
+                            <i class="fa-brands fa-tiktok text-black text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium text-gray-700 group-hover:text-black">metalpob</span>
+                        </a>
+                        <a href="https://www.youtube.com/@ajarnpobsak1613" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-red-50 transition-colors border border-gray-100 group transform hover:-translate-x-1">
+                            <i class="fa-brands fa-youtube text-red-600 text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium text-gray-700 group-hover:text-red-700">Ajarn Pobsak</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Updated -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex justify-center gap-2 mb-4 flex-wrap">
+                <span class="text-green-500 hover:text-green-400 cursor-pointer transition-colors">#ปุ๋ยอาจารย์ภพ</span>
+                <span class="text-white">#agz</span>
+                <span class="text-green-500 hover:text-green-400 cursor-pointer transition-colors">#สาระดีๆ</span>
+                <span class="text-white">#ใส่ปุ๋ยให้ถูกพืชก็งาม</span>
+            </div>
+            <p class="text-sm">© 2024 สาระดีๆ จากปุ๋ยอ.ภพ เพื่อพี่น้องชาวสวนทุเรียน</p>
+        </div>
+    </footer>
+
+    <!-- AOS Script Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        function assessRisk() {
+            const c1 = document.getElementById('check1').checked;
+            const c2 = document.getElementById('check2').checked;
+            const c3 = document.getElementById('check3').checked;
+            
+            const resultBox = document.getElementById('resultBox');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultText = document.getElementById('resultText');
+            
+            resultBox.classList.remove('hidden');
+            resultBox.classList.remove('animate-fade-in'); // Reset animation
+            void resultBox.offsetWidth; // Trigger reflow
+            resultBox.classList.add('animate-fade-in'); // Add animation
+            
+            let riskLevel = 0;
+            if(c1) riskLevel++;
+            if(c2) riskLevel++;
+            if(c3) riskLevel++;
+            
+            if (riskLevel === 0) {
+                resultBox.className = "bg-green-100 p-4 rounded-lg border border-green-200 mt-4 animate-fade-in";
+                resultTitle.className = "font-bold text-lg mb-2 text-green-800";
+                resultTitle.innerText = "ความเสี่ยงต่ำ";
+                resultText.innerText = "สถานการณ์ยังปกติ ควรรักษาการให้น้ำแบบ 'โชย' เพื่อเลี้ยงตุ้มตา และหมั่นสังเกตอาการ";
+            } else if (riskLevel === 1) {
+                resultBox.className = "bg-yellow-100 p-4 rounded-lg border border-yellow-200 mt-4 animate-fade-in";
+                resultTitle.className = "font-bold text-lg mb-2 text-yellow-800";
+                resultTitle.innerText = "เริ่มมีความเสี่ยง (เฝ้าระวัง)";
+                resultText.innerText = "แนะนำให้พ่น แคลเซียม-โบรอน ทันที และตรวจสอบความชื้นในดิน ถ้าน้ำมากเกินให้รีบระบายออก";
+            } else {
+                resultBox.className = "bg-red-100 p-4 rounded-lg border border-red-200 mt-4 animate-fade-in";
+                resultTitle.className = "font-bold text-lg mb-2 text-red-800";
+                resultTitle.innerText = "ความเสี่ยงสูงมาก! (Action Required)";
+                resultText.innerText = "ด่วน! ระงับการแตกใบอ่อนทันที (0-52-34) งดน้ำเพื่อสร้างความเครียด และพิจารณาใช้ Mepiquat Chloride หากจำเป็น";
+            }
+        }
+    </script>
+</body>
+</html>
